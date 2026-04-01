@@ -1,0 +1,106 @@
+{
+  "displayName": "Vertex AI Per-Service Token & GSU Monitoring (PromQL)",
+  "etag": "98d2dd2d747b1a0936495282fcfee73b",
+  "dashboardFilters": [
+    {
+      "filterType": "RESOURCE_LABEL",
+      "labelKey": "project_id"
+    }
+  ],
+  "mosaicLayout": {
+    "columns": 12,
+    "tiles": [
+      {
+        "xPos": 0,
+        "yPos": 0,
+        "width": 4,
+        "height": 4,
+        "widget": {
+          "title": "Tokens by Service & Model (Rolling 1h)",
+          "xyChart": {
+            "dataSets": [
+              {
+                "timeSeriesQuery": {
+                  "prometheusQuery": "sum(increase(logging_googleapis_com:user_vertex_tokens_total_sum{monitored_resource=\"global\"}[1h])) by (service, model)"
+                },
+                "plotType": "STACKED_AREA"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "xPos": 4,
+        "yPos": 0,
+        "width": 4,
+        "height": 4,
+        "widget": {
+          "title": "Tokens by Model (Rolling 1h)",
+          "xyChart": {
+            "dataSets": [
+              {
+                "timeSeriesQuery": {
+                  "prometheusQuery": "sum(increase(logging_googleapis_com:user_vertex_tokens_total_sum{monitored_resource=\"global\"}[1h])) by (model)"
+                },
+                "plotType": "STACKED_AREA"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "xPos": 8,
+        "yPos": 0,
+        "width": 4,
+        "height": 4,
+        "widget": {
+          "title": "Usage Type & Model (Rolling 1h)",
+          "xyChart": {
+            "dataSets": [
+              {
+                "timeSeriesQuery": {
+                  "prometheusQuery": "sum(increase(logging_googleapis_com:user_vertex_tokens_total_sum{monitored_resource=\"global\"}[1h])) by (usage_type, model)"
+                },
+                "plotType": "STACKED_BAR"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "xPos": 0,
+        "yPos": 4,
+        "width": 12,
+        "height": 4,
+        "widget": {
+          "title": "Service Breakdown Table (Rolling 1h Sum)",
+          "timeSeriesTable": {
+            "dataSets": [
+              {
+                "timeSeriesQuery": {
+                  "prometheusQuery": "sum(increase(logging_googleapis_com:user_vertex_tokens_total_sum{monitored_resource=\"global\"}[1h])) by (service, usage_type, model)"
+                }
+              }
+            ],
+            "metricVisualization": "NUMBER"
+          }
+        }
+      },
+      {
+        "xPos": 0,
+        "yPos": 8,
+        "width": 12,
+        "height": 4,
+        "widget": {
+          "title": "Recent Usage Logs",
+          "logsPanel": {
+            "filter": "logName=\"projects/shashirr01/logs/vertex-usage-monitor\"",
+            "resourceNames": [
+              "projects/shashirr01"
+            ]
+          }
+        }
+      }
+    ]
+  }
+}
